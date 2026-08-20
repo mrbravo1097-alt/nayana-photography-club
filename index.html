@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nayana Photography Club</title>
+  <meta name="description" content="Nayana Photography Club — share, inspire and connect through photography.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Nayana Photography Club">
+    <span class="brand-icon">◉</span><span>Photo<span>Club</span></span>
+  </a>
+  <nav>
+    <a href="#home">Home</a><a href="#explore">Explore</a><a href="#categories">Categories</a>
+    <a href="#challenges">Challenges</a><a href="#about">About</a>
+  </nav>
+  <div class="top-actions">
+    <input id="search" type="search" placeholder="Search photos, creators...">
+    <button class="icon-btn" id="themeBtn" title="Toggle theme">☾</button>
+    <a class="admin-link" href="admin.html">Admin</a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">NAYANA PHOTOGRAPHY CLUB</p>
+      <h1>Share. Inspire. <span>Connect.</span></h1>
+      <p>A professional community gallery for photographers to share their best moments, ideas and stories.</p>
+      <div class="hero-actions">
+        <button class="primary" id="uploadHero">Upload Your Photo</button>
+        <a class="secondary" href="#explore">Explore Photos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div>
+      <div class="section-head">
+        <div><h2>Latest Photos</h2><p>Fresh photographs from the Nayana community.</p></div>
+        <button class="text-btn" id="refreshBtn">Refresh ↻</button>
+      </div>
+      <div class="chips" id="categories"></div>
+      <div class="gallery" id="gallery"></div>
+      <button class="load-more" id="loadMore">Load More</button>
+    </div>
+    <aside>
+      <div class="panel">
+        <div class="panel-head"><h3>Top Photographers</h3><button class="text-btn">View all</button></div>
+        <div id="topCreators"></div>
+      </div>
+      <div class="panel">
+        <h3>Popular Tags</h3>
+        <div class="tags" id="tags"></div>
+      </div>
+      <div class="panel" id="about">
+        <h3>About Nayana Photography Club</h3>
+        <p>A place for photography enthusiasts to share, learn, participate in challenges and grow together.</p>
+        <a href="#about">Learn more →</a>
+      </div>
+    </aside>
+  </section>
+
+  <section id="challenges" class="feature-section">
+    <div class="section-head"><div><h2>Events & Challenges</h2><p>Club activities, competitions and photography challenges.</p></div></div>
+    <div class="event-grid" id="events"></div>
+  </section>
+
+  <section class="feature-section">
+    <div class="section-head"><div><h2>Tutorials</h2><p>Photography tips and learning resources from the club.</p></div></div>
+    <div class="tutorial-grid" id="tutorials"></div>
+  </section>
+</main>
+
+<footer>
+  <div><strong>NAYANA PHOTOGRAPHY CLUB</strong><span>Share • Inspire • Connect</span></div>
+  <span>© <span id="year"></span> Nayana Photography Club</span>
+</footer>
+
+<div class="modal" id="uploadModal" aria-hidden="true">
+  <div class="modal-card">
+    <button class="close" data-close>×</button>
+    <p class="eyebrow">COMMUNITY UPLOAD</p>
+    <h2>Share your photograph</h2>
+    <p class="muted">No login required. Maximum file size: 25 MB.</p>
+    <form id="uploadForm">
+      <label>Photo <input id="photoFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/heic" required></label>
+      <div class="two">
+        <label>Creator name <input name="creator" maxlength="80" required></label>
+        <label>Title <input name="title" maxlength="120" required></label>
+      </div>
+      <label>Category
+        <select name="category"><option>Nature</option><option>Portrait</option><option>Street</option><option>Travel</option><option>Architecture</option><option>Wildlife</option><option>Macro</option><option>Other</option></select>
+      </label>
+      <label>Caption / idea <textarea name="caption" rows="4" maxlength="1000" placeholder="Tell the club about this photograph..."></textarea></label>
+      <div class="upload-note" id="uploadNote">Your photo and details are sent to the club storage.</div>
+      <button class="primary full" type="submit">Publish Photograph</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="photoModal" aria-hidden="true">
+  <div class="modal-card photo-detail">
+    <button class="close" data-close>×</button>
+    <img id="detailImage" alt="">
+    <div class="detail-body">
+      <p class="eyebrow" id="detailCategory"></p><h2 id="detailTitle"></h2>
+      <p id="detailCaption"></p><strong id="detailCreator"></strong>
+      <div class="detail-actions"><button id="likeBtn">♡ Like <span id="likeCount">0</span></button><button id="shareBtn">↗ Share</button><a id="downloadBtn" class="button-link" download>↓ Download</a></div>
+      <div class="comments"><h3>Comments</h3><div id="commentList"></div>
+        <form id="commentForm"><input name="comment" maxlength="500" placeholder="Write a comment..." required><button class="primary" type="submit">Post</button></form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
